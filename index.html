@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈文暄 · 个人简历与成长主页</title>
+  <meta name="description" content="陈文暄的个人简历网站：展示课内成绩、数学竞赛、足球、象棋、古筝等课外活动与荣誉成果。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name" id="brand-name">陈文暄</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a href="#about" class="nav-link active" data-i18n="nav.about">关于我</a>
+        <a href="#academics" class="nav-link" data-i18n="nav.academics">课内成绩</a>
+        <a href="#activities" class="nav-link" data-i18n="nav.activities">课外活动</a>
+        <a href="#honors" class="nav-link" data-i18n="nav.honors">荣誉奖项</a>
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">精彩瞬间</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">联系方式</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="语言切换 / Language Switch">
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="print-btn" title="打印或另存为 PDF 简历">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="actions.print">打印简历</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="展开菜单" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 首屏介绍 -->
+    <section class="hero-section" id="about">
+      <div class="hero-bg-accent" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill" id="hero-status"></div>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-tags" id="hero-tags" aria-label="兴趣与特长标签"></div>
+
+          <div class="hero-cta">
+            <a href="#academics" class="btn btn-primary">
+              <span data-i18n="hero.ctaAcademics">查看课内成绩</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#activities" class="btn btn-secondary" data-i18n="hero.ctaActivities">探索课外活动</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-card">
+            <div class="profile-photo-frame" id="profile-photo-frame"></div>
+            <div class="profile-quick-stats" id="hero-stats"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课内成绩 -->
+    <section class="section" id="academics">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">ACADEMICS</span>
+          <h2 class="section-title" data-i18n="sections.academicsTitle">课内成绩与学术表现</h2>
+          <p class="section-desc" id="academics-desc"></p>
+        </div>
+
+        <!-- 成绩概览卡片 -->
+        <div class="stats-grid reveal" id="academic-highlights"></div>
+
+        <!-- 学科成绩与评价 -->
+        <div class="academics-layout">
+          <div class="card reveal">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title" data-i18n="academics.subjectsTitle">主要学科表现</h3>
+                <p class="card-subtitle" id="academics-term-label"></p>
+              </div>
+              <span class="badge badge-blue" data-i18n="academics.coreBadge">核心课程</span>
+            </div>
+            <div class="subject-list" id="subject-list"></div>
+          </div>
+
+          <div class="academics-side">
+            <div class="card reveal">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" data-i18n="academics.strengthsTitle">学习特点与方法</h3>
+                  <p class="card-subtitle" data-i18n="academics.strengthsSubtitle">优势领域与课堂参与</p>
+                </div>
+              </div>
+              <ul class="highlight-list" id="academic-strengths"></ul>
+            </div>
+
+            <div class="card quote-card reveal">
+              <div class="quote-icon" aria-hidden="true">“</div>
+              <blockquote class="quote-text" id="teacher-quote"></blockquote>
+              <div class="quote-author" id="teacher-quote-author"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课外活动与特长 -->
+    <section class="section section-tinted" id="activities">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-kicker">EXTRACURRICULARS</span>
+            <h2 class="section-title" data-i18n="sections.activitiesTitle">课外活动与多元特长</h2>
+            <p class="section-desc" data-i18n="sections.activitiesDesc">从绿茵场到棋盘，从古筝弦音到数学思维，记录课堂之外的热爱与坚持。</p>
+          </div>
+          <div class="filter-bar" id="activity-filters" role="tablist" aria-label="课外活动分类筛选"></div>
+        </div>
+
+        <div class="activities-grid" id="activities-grid"></div>
+      </div>
+    </section>
+
+    <!-- 荣誉与奖项 -->
+    <section class="section" id="honors">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-kicker">HONORS &amp; AWARDS</span>
+            <h2 class="section-title" data-i18n="sections.honorsTitle">荣誉奖项与里程碑</h2>
+            <p class="section-desc" data-i18n="sections.honorsDesc">按时间线整理学科竞赛、文体特长与校内外表彰记录。</p>
+          </div>
+          <div class="filter-bar" id="honor-filters" role="tablist" aria-label="荣誉分类筛选"></div>
+        </div>
+
+        <div class="timeline-list" id="honors-list"></div>
+      </div>
+    </section>
+
+    <!-- 精彩瞬间（照片/音视频展区） -->
+    <section class="section section-tinted" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">MOMENTS</span>
+          <h2 class="section-title" data-i18n="sections.galleryTitle">精彩瞬间与作品展示</h2>
+          <p class="section-desc" data-i18n="sections.galleryDesc">球场拼搏、棋盘落子、古筝演出、竞赛留念——点击卡片可放大查看详情。</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">GET IN TOUCH</span>
+            <h2 class="section-title" data-i18n="sections.contactTitle">很高兴认识你</h2>
+            <p class="contact-desc" id="contact-desc"></p>
+          </div>
+          <div class="contact-items" id="contact-items"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy"></p>
+      <a href="#top" class="back-to-top" data-i18n="footer.backToTop">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 通用详情弹窗（用于活动详情 / 图片放大查看） -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
